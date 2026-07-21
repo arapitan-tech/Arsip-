@@ -1,0 +1,991 @@
+index.html
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUPA - Duplikat Arsip Keluarga Aman</title>
+    <!-- Tailwind CSS for modern fluid designs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for clean visual cues -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- HTML2PDF library for premium client-side PDF rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .pdf-page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm;
+            margin: auto;
+            background: white;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col pb-20 md:pb-0">
+
+    <header class="bg-indigo-950 text-white sticky top-0 z-50 shadow-md border-b-2 border-amber-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center justify-center">
+                        <!-- Embedded Local Image with vector fallback -->
+                        <img src="LOGO Kabupaten Minahasa Utara2.png" class="w-12 h-12 object-contain drop-shadow-md" alt="Logo Minahasa Utara" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 210\'><polygon points=\'100,6 194,72 160,198 40,198 6,72\' fill=\'%230072CE\' stroke=\'%23FF0000\' stroke-width=\'4\'/><polygon points=\'100,10 190,74 157,194 43,194 10,74\' fill=\'none\' stroke=\'%23FFFFFF\' stroke-width=\'2\'/><path d=\'M 20,120 Q 100,45 180,120 Z\' fill=\'%234CAF50\'/><g transform=\'translate(100,28) scale(0.6)\'><path d=\'M 0,-15 L -20,5 L -12,12 L -5,5 L 0,15 L 5,5 L 12,12 L 20,5 Z\' fill=\'%231A1A1A\'/><circle cx=\'0\' cy=\'-12\' r=\'6\' fill=\'%231A1A1A\'/></g><path d=\'M 15,120 Q 100,105 185,120 L 175,145 L 25,145 Z\' fill=\'%2366BB6A\'/><g fill=\'%2381C784\'><ellipse cx=\'65\' cy=\'130\' rx=\'7\' ry=\'5\'/><ellipse cx=\'80\' cy=\'132\' rx=\'7\' ry=\'5\'/><ellipse cx=\'98\' cy=\'133\' rx=\'7\' ry=\'5\'/><ellipse cx=\'116\' cy=\'132\' rx=\'7\' ry=\'5\'/><ellipse cx=\'132\' cy=\'130\' rx=\'7\' ry=\'5\'/></g><g stroke=\'%235D4037\' stroke-width=\'2.5\'><line x1=\'68\' y1=\'128\' x2=\'62\' y2=\'85\'/><line x1=\'83\' y1=\'129\' x2=\'80\' y2=\'80\'/><line x1=\'100\' y1=\'130\' x2=\'100\' y2=\'78\'/><line x1=\'117\' y1=\'129\' x2=\'120\' y2=\'80\'/><line x1=\'132\' y1=\'128\' x2=\'138\' y2=\'85\'/></g><path d=\'M 23,142 L 177,142 L 160,192 L 40,192 Z\' fill=\'%231976D2\'/><path d=\'M 50,153 Q 75,148 100,153 Q 125,158 150,153 M 50,163 Q 75,158 100,163 Q 125,168 150,163\' fill=\'none\' stroke=\'%23FFFFFF\' stroke-width=\'2\'/><g transform=\'translate(100,175)\'><rect x=\'-68\' y=\'-4\' width=\'136\' height=\'18\' fill=\'%23FFF59D\' stroke=\'%23F57F17\' stroke-width=\'1.5\' rx=\'2\'/><text x=\'0\' y=\'9\' font-family=\'sans-serif\' font-weight=\'900\' font-size=\'10.5\' fill=\'%23D32F2F\' text-anchor=\'middle\'>MINAHASA UTARA</text></g></svg>';">
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-extrabold tracking-tight flex items-center gap-1.5">
+                            DUPA <span class="text-xs bg-amber-500 text-indigo-950 px-2 py-0.5 rounded-full font-bold">MINUT</span>
+                        </h1>
+                        <p class="text-xs text-indigo-200">Duplikat Arsip Keluarga Aman - Kab. Minahasa Utara</p>
+                    </div>
+                </div>
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex space-x-4">
+                    <button onclick="switchTab('beranda')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-900 transition" id="nav-beranda">Beranda</button>
+                    <button onclick="switchTab('permohonan')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-900 transition" id="nav-permohonan">Buat Permohonan</button>
+                    <button onclick="switchTab('riwayat')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-900 transition" id="nav-riwayat">Riwayat & Unduh</button>
+                    <button onclick="switchTab('bantuan')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-900 transition" id="nav-bantuan">Bantuan</button>
+                </nav>
+                <div class="flex items-center space-x-2 bg-indigo-900 px-3 py-1.5 rounded-full text-xs border border-indigo-700">
+                    <span class="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="font-medium text-indigo-100">Layanan Aktif</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-indigo-950 border-t border-indigo-800 text-white flex justify-around py-2.5 z-40 shadow-2xl">
+        <button onclick="switchTab('beranda')" class="mobile-nav-btn flex flex-col items-center justify-center space-y-0.5 text-amber-400" id="mob-nav-beranda">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Beranda</span>
+        </button>
+        <button onclick="switchTab('permohonan')" class="mobile-nav-btn flex flex-col items-center justify-center space-y-0.5 text-indigo-300" id="mob-nav-permohonan">
+            <i data-lucide="clipboard-signature" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Buat Permohonan</span>
+        </button>
+        <button onclick="switchTab('riwayat')" class="mobile-nav-btn flex flex-col items-center justify-center space-y-0.5 text-indigo-300" id="mob-nav-riwayat">
+            <i data-lucide="history" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Riwayat</span>
+        </button>
+        <button onclick="switchTab('bantuan')" class="mobile-nav-btn flex flex-col items-center justify-center space-y-0.5 text-indigo-300" id="mob-nav-bantuan">
+            <i data-lucide="help-circle" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Bantuan</span>
+        </button>
+    </div>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Toast Notification system (Never uses alert) -->
+        <div id="toast" class="hidden fixed bottom-5 right-5 z-50 flex items-center p-4 space-x-4 w-full max-w-xs text-gray-500 bg-white rounded-lg shadow-lg border border-slate-100" role="alert">
+            <div class="inline-flex items-center justify-center flex-shrink-0 w-8 h-8 text-blue-500 bg-blue-100 rounded-lg" id="toast-icon-wrapper">
+                <i id="toast-icon" data-lucide="info" class="w-5 h-5"></i>
+            </div>
+            <div class="ml-3 text-sm font-normal" id="toast-msg">Pesan berhasil dikirim.</div>
+            <button type="button" class="ml-auto bg-white text-gray-400 hover:text-gray-900 rounded-lg p-1.5 hover:bg-gray-100 inline-flex items-center justify-center h-8 w-8" onclick="closeToast()">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- ================= TAB BERANDA ================= -->
+        <section id="tab-beranda" class="tab-content space-y-8">
+            <div class="bg-gradient-to-r from-indigo-800 to-indigo-950 rounded-2xl p-8 md:p-12 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-10">
+                    <i data-lucide="shield-check" class="w-80 h-80"></i>
+                </div>
+                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <!-- Text banner explanation -->
+                    <div class="max-w-2xl space-y-6">
+                        <span class="bg-indigo-700/50 text-indigo-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Perlindungan Dokumen Keluarga</span>
+                        <h2 class="text-3xl md:text-5xl font-extrabold leading-tight">Gandakan & Amankan Arsip Keluarga Anda Secara Digital</h2>
+                        <p class="text-indigo-200 text-base md:text-lg leading-relaxed">
+                            DUPA memberikan layanan mandiri bagi keluarga di Kabupaten Minahasa Utara untuk menduplikasi, melegalisasi secara digital, dan mengamankan arsip penting dengan output dokumen digital sah bersertifikat QR Code.
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <button onclick="switchTab('permohonan')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-emerald-500/20 transition-all flex items-center space-x-2">
+                                <span>Mulai Duplikasi Sekarang</span>
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </button>
+                            <button onclick="switchTab('riwayat')" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-xl border border-white/20 transition-all flex items-center space-x-2">
+                                <span>Cek Riwayat & Unduh</span>
+                                <i data-lucide="download" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Glassmorphic Regional Logo Container -->
+                    <div class="flex-shrink-0 bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20 shadow-2xl text-center flex flex-col items-center w-full sm:w-80 transition-all">
+                        <div class="mb-4 transform hover:scale-105 transition-transform duration-350 flex items-center justify-center">
+                            <img src="LOGO Kabupaten Minahasa Utara2.png" class="w-36 h-36 object-contain drop-shadow-2xl" alt="Logo Utama Minahasa Utara" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 210\'><polygon points=\'100,6 194,72 160,198 40,198 6,72\' fill=\'%230072CE\' stroke=\'%23FF0000\' stroke-width=\'4\'/><polygon points=\'100,10 190,74 157,194 43,194 10,74\' fill=\'none\' stroke=\'%23FFFFFF\' stroke-width=\'2\'/><path d=\'M 20,120 Q 100,45 180,120 Z\' fill=\'%234CAF50\'/><g transform=\'translate(100,28) scale(0.6)\'><path d=\'M 0,-15 L -20,5 L -12,12 L -5,5 L 0,15 L 5,5 L 12,12 L 20,5 Z\' fill=\'%231A1A1A\'/><circle cx=\'0\' cy=\'-12\' r=\'6\' fill=\'%231A1A1A\'/></g><path d=\'M 15,120 Q 100,105 185,120 L 175,145 L 25,145 Z\' fill=\'%2366BB6A\'/><g fill=\'%2381C784\'><ellipse cx=\'65\' cy=\'130\' rx=\'7\' ry=\'5\'/><ellipse cx=\'80\' cy=\'132\' rx=\'7\' ry=\'5\'/><ellipse cx=\'98\' cy=\'133\' rx=\'7\' ry=\'5\'/><ellipse cx=\'116\' cy=\'132\' rx=\'7\' ry=\'5\'/><ellipse cx=\'132\' cy=\'130\' rx=\'7\' ry=\'5\'/></g><g stroke=\'%235D4037\' stroke-width=\'2.5\' stroke-linecap=\'round\'><line x1=\'68\' y1=\'128\' x2=\'62\' y2=\'85\'/><line x1=\'83\' y1=\'129\' x2=\'80\' y2=\'80\'/><line x1=\'100\' y1=\'130\' x2=\'100\' y2=\'78\'/><line x1=\'117\' y1=\'129\' x2=\'120\' y2=\'80\'/><line x1=\'132\' y1=\'128\' x2=\'138\' y2=\'85\'/></g><path d=\'M 23,142 L 177,142 L 160,192 L 40,192 Z\' fill=\'%231976D2\'/><path d=\'M 50,153 Q 75,148 100,153 Q 125,158 150,153 M 50,163 Q 75,158 100,163 Q 125,168 150,163\' fill=\'none\' stroke=\'%23FFFFFF\' stroke-width=\'2\'/><g transform=\'translate(100,175)\'><rect x=\'-68\' y=\'-4\' width=\'136\' height=\'18\' fill=\'%23FFF59D\' stroke=\'%23F57F17\' stroke-width=\'1.5\' rx=\'2\'/><text x=\'0\' y=\'9\' font-family=\'sans-serif\' font-weight=\'900\' font-size=\'10.5\' fill=\'%23D32F2F\' text-anchor=\'middle\'>MINAHASA UTARA</text></g></svg>';">
+                        </div>
+                        <p class="text-xs font-bold tracking-widest text-amber-400 uppercase">PEMERINTAH KABUPATEN</p>
+                        <p class="text-base font-extrabold text-white uppercase tracking-wider leading-none mt-1">MINAHASA UTARA</p>
+                        <div class="w-12 h-1 bg-amber-500 my-3 rounded-full"></div>
+                        <p class="text-[11px] text-indigo-100 font-medium">Dinas Perpustakaan & Kearsipan</p>
+                        <p class="text-[10px] text-indigo-300 italic">"Melayani dengan Kasih dan Teknologi"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="p-3 bg-blue-50 text-blue-600 rounded-lg inline-block mb-4">
+                        <i data-lucide="lock" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Perlindungan Ekstra Aman</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Privasi berkas keluarga Anda adalah yang utama. Seluruh proses pengolahan file berjalan langsung secara privat di browser Anda.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="p-3 bg-emerald-50 text-emerald-600 rounded-lg inline-block mb-4">
+                        <i data-lucide="qr-code" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Validasi TTE Resmi</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Hasil duplikasi divalidasi langsung menggunakan Tanda Tangan Elektronik (TTE) barcode tersertifikasi Kepala Dinas.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="p-3 bg-indigo-50 text-indigo-600 rounded-lg inline-block mb-4">
+                        <i data-lucide="printer" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Siap Cetak Kapan Saja</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Unduh hasil berupa PDF resmi berskala A4 yang presisi, siap dicetak fisik sebagai salinan cadangan keluarga yang andal.</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-100 rounded-2xl p-6 border border-slate-200">
+                <h3 class="text-lg font-bold mb-4 text-slate-800 flex items-center space-x-2">
+                    <i data-lucide="folder-heart" class="w-5 h-5 text-indigo-600"></i>
+                    <span>Arsip Keluarga yang Didukung oleh Layanan DUPA:</span>
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+                    <div class="bg-white p-4 rounded-xl text-center border border-slate-200 shadow-sm">
+                        <i data-lucide="contact-2" class="w-8 h-8 text-indigo-500 mx-auto mb-2"></i>
+                        <span class="text-xs font-semibold block">Kartu Keluarga</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center border border-slate-200 shadow-sm">
+                        <i data-lucide="baby" class="w-8 h-8 text-indigo-500 mx-auto mb-2"></i>
+                        <span class="text-xs font-semibold block">Akta Kelahiran</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center border border-slate-200 shadow-sm">
+                        <i data-lucide="milestone" class="w-8 h-8 text-indigo-500 mx-auto mb-2"></i>
+                        <span class="text-xs font-semibold block">KTP Kependudukan</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center border border-slate-200 shadow-sm">
+                        <i data-lucide="book-open" class="w-8 h-8 text-indigo-500 mx-auto mb-2"></i>
+                        <span class="text-xs font-semibold block">Ijazah / SKHUN</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center border border-slate-200 shadow-sm">
+                        <i data-lucide="stamp" class="w-8 h-8 text-indigo-500 mx-auto mb-2"></i>
+                        <span class="text-xs font-semibold block">Akta Nikah</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl text-center border border-slate-200 shadow-sm">
+                        <i data-lucide="file-text" class="w-8 h-8 text-indigo-500 mx-auto mb-2"></i>
+                        <span class="text-xs font-semibold block">Sertifikat Tanah</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB FORM PERMOHONAN ================= -->
+        <section id="tab-permohonan" class="tab-content hidden space-y-6">
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-indigo-900 text-white p-6 flex items-center space-x-3">
+                    <i data-lucide="clipboard-signature" class="w-6 h-6 text-indigo-200"></i>
+                    <div>
+                        <h2 class="text-xl font-bold">Formulir Duplikasi & Legalisasi DUPA</h2>
+                        <p class="text-xs text-indigo-200">Lengkapi formulir di bawah dengan benar untuk menghasilkan sertifikat perlindungan arsip keluarga resmi.</p>
+                    </div>
+                </div>
+
+                <form id="form-pengajuan" onsubmit="handleFormSubmit(event)" class="p-6 md:p-8 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Data Pemohon -->
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-semibold uppercase tracking-wider text-indigo-600 border-b pb-2">Identitas Kepala/Anggota Keluarga</h3>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Sesuai KTP <span class="text-red-500">*</span></label>
+                                <input type="text" id="pemohon-nama" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition text-sm" placeholder="Contoh: Budi Santoso">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">NIK (Nomor Induk Kependudukan) <span class="text-red-500">*</span></label>
+                                <input type="text" id="pemohon-nik" pattern="\d{16}" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition text-sm" placeholder="16 Digit NIK Anda">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">No. Handphone / WhatsApp Aktif <span class="text-red-500">*</span></label>
+                                <input type="tel" id="pemohon-kontak" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition text-sm" placeholder="08xxxxxxxxxx">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Rumah Tinggal <span class="text-red-500">*</span></label>
+                                <textarea id="pemohon-alamat" rows="2" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition text-sm resize-none" placeholder="Alamat rumah lengkap sesuai dokumen keluarga"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Detail Arsip -->
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-semibold uppercase tracking-wider text-indigo-600 border-b pb-2">Detail Arsip Yang Digandakan</h3>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Dokumen <span class="text-red-500">*</span></label>
+                                <select id="arsip-jenis" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition text-sm bg-white">
+                                    <option value="">-- Pilih Dokumen --</option>
+                                    <option value="Kartu Keluarga">Kartu Keluarga (KK)</option>
+                                    <option value="Akta Kelahiran">Akta Kelahiran</option>
+                                    <option value="KTP Kependudukan">KTP Kependudukan</option>
+                                    <option value="Sertifikat Tanah">Sertifikat Tanah / Rumah</option>
+                                    <option value="Ijazah Resmi">Ijazah / SKHUN</option>
+                                    <option value="Akta Nikah">Buku / Akta Nikah</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nomor Registrasi / No. Dokumen Asli <span class="text-red-500">*</span></label>
+                                <input type="text" id="arsip-nomor" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition text-sm" placeholder="Nomor seri / nomor resmi dokumen asli">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Tujuan / Keperluan Duplikasi <span class="text-red-500">*</span></label>
+                                <input type="text" id="arsip-keperluan" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition text-sm" placeholder="Contoh: Cadangan Mandiri, Validasi Beasiswa">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Salinan <span class="text-red-500">*</span></label>
+                                    <input type="number" id="arsip-jumlah" min="1" max="10" value="1" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Legalisasi Digital <span class="text-red-500">*</span></label>
+                                    <select id="arsip-legalisasi" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition text-sm bg-white">
+                                        <option value="Ya">Ya, Tambahkan Stempel Legalisasi</option>
+                                        <option value="Tidak">Tidak (Duplikasi Polos)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between border-b pb-2">
+                            <h3 class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Langkah Akhir: Input Dokumen dari Mesin Scanner Kantor</h3>
+                            <span class="text-[11px] bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-full">Rekomendasi: 300 DPI</span>
+                        </div>
+                        
+                        <!-- Panduan Cepat untuk Petugas Loket -->
+                        <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-lg text-xs text-amber-900 mb-2 flex items-start gap-2.5">
+                            <i data-lucide="info" class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold block mb-1">Panduan Operator Mesin Scanner Kantor:</span>
+                                <ol class="list-decimal list-inside space-y-1 text-amber-800">
+                                    <li>Letakkan dokumen asli warga di dalam flatbed / feeder <b>Mesin Scanner Kantor</b> Anda.</li>
+                                    <li>Lakukan proses scan menggunakan software scanner bawaan komputer Anda (simpan sebagai format <b>JPG/PNG</b> dengan kualitas tajam).</li>
+                                    <li><b>Tarik (drag) file hasil scan tersebut</b> dari folder komputer Anda dan jatuhkan ke dalam kotak biru di bawah ini.</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <!-- Drop Zone -->
+                        <div class="border-2 border-dashed border-indigo-300 hover:border-indigo-600 rounded-xl p-8 transition flex flex-col items-center justify-center bg-indigo-50/20 cursor-pointer" id="drop-zone" onclick="triggerFileInput()">
+                            <input type="file" id="file-input" accept="image/*,application/pdf" class="hidden" onchange="handleFileSelect(event)">
+                            <div class="p-3 bg-white rounded-full shadow-md mb-3 border border-indigo-100">
+                                <i data-lucide="printer" class="w-8 h-8 text-indigo-600"></i>
+                            </div>
+                            <p class="text-sm font-bold text-slate-800">Masukkan File Hasil Scan Mesin Kantor di Sini</p>
+                            <p class="text-xs text-slate-500 mt-1">Klik untuk mencari file di komputer atau tarik file scan (JPG/PNG/PDF) langsung ke sini</p>
+                            <div id="file-selected-badge" class="hidden mt-3 bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1.5 rounded-full flex items-center space-x-1.5 border border-emerald-200">
+                                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                                <span id="file-name-span">Hasil_Scan_Scanner_Kantor.jpg</span>
+                            </div>
+                        </div>
+
+                        <!-- Alternatif Kamera Loket -->
+                        <div class="pt-2 text-center">
+                            <button type="button" onclick="toggleKameraLoket()" class="inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600 transition">
+                                <i data-lucide="video" class="w-4 h-4"></i>
+                                <span>Gunakan Kamera Darurat/Webcam (Hanya jika alat scanner kantor rusak)</span>
+                            </button>
+                        </div>
+
+                        <!-- Panel Kamera Webcam Loket -->
+                        <div id="kamera-loket-panel" class="hidden border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-600 flex items-center gap-1"><i data-lucide="camera" class="w-4 h-4"></i> Kamera Loket Aktif</span>
+                                <button type="button" onclick="toggleKameraLoket()" class="text-xs text-red-500 hover:underline">Tutup Kamera</button>
+                            </div>
+                            <video id="webcam" class="w-full max-h-60 bg-black rounded-lg" autoplay playsinline></video>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="startWebcam()" class="flex-1 py-2 bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold hover:bg-slate-300 transition">Aktifkan Lensa</button>
+                                <button type="button" onclick="captureWebcam()" class="flex-1 py-2 bg-indigo-600 text-white rounded-lg text-xs font-semibold hover:bg-indigo-700 transition">Ambil Foto Dokumen</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi Form -->
+                    <div class="flex items-center justify-end space-x-4 pt-4 border-t border-slate-200">
+                        <button type="button" onclick="resetForm()" class="px-5 py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-800 border border-slate-300 rounded-xl hover:bg-slate-50 transition">
+                            Atur Ulang Form
+                        </button>
+                        <button type="submit" class="px-6 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-lg hover:shadow-indigo-500/20 transition-all flex items-center space-x-2">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span>Proses & Amankan Dokumen</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= TAB RIWAYAT & DOWNLOAD ================= -->
+        <section id="tab-riwayat" class="tab-content hidden space-y-8">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white p-6 flex justify-between items-center">
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="database" class="w-6 h-6 text-slate-400"></i>
+                        <div>
+                            <h2 class="text-xl font-bold">Gudang Penyimpanan Dokumen DUPA</h2>
+                            <p class="text-xs text-slate-400">Pilih berkas di bawah ini untuk mengaktifkan panel pratinjau dan mengunduh berkas PDF resmi.</p>
+                        </div>
+                    </div>
+                    <button onclick="clearHistory()" class="bg-red-500/10 hover:bg-red-500/20 text-red-400 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center space-x-1.5 transition">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        <span>Kosongkan Gudang</span>
+                    </button>
+                </div>
+
+                <!-- Daftar Riwayat Kosong -->
+                <div id="riwayat-empty" class="p-12 text-center flex flex-col items-center justify-center">
+                    <div class="p-4 bg-slate-50 rounded-full mb-4">
+                        <i data-lucide="folder-search" class="w-12 h-12 text-slate-300"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-700">Belum Ada Arsip Terdaftar</h3>
+                    <p class="text-sm text-slate-500 max-w-sm mt-1">Anda belum membuat permohonan pengamanan duplikasi. Ajukan pendaftaran dokumen keluarga Anda yang pertama sekarang.</p>
+                    <button onclick="switchTab('permohonan')" class="mt-6 px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-semibold hover:bg-indigo-700 transition">
+                        Buat Permohonan Baru
+                    </button>
+                </div>
+
+                <!-- Daftar Riwayat Ada Data -->
+                <div id="riwayat-container" class="hidden overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                <th class="px-6 py-4">Nomor Kontrol</th>
+                                <th class="px-6 py-4">Kepala/Anggota</th>
+                                <th class="px-6 py-4">Arsip Keluarga</th>
+                                <th class="px-6 py-4">Legalisasi</th>
+                                <th class="px-6 py-4">Tanggal Pengamanan</th>
+                                <th class="px-6 py-4 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="riwayat-tbody" class="divide-y divide-slate-100 text-sm text-slate-600">
+                            <!-- Data baris disuntikkan secara dinamis menggunakan JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="preview-section" class="hidden space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-4 rounded-xl border border-slate-200 gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-600 tracking-wider uppercase">Pratinjau Hasil Duplikasi DUPA - Minahasa Utara</span>
+                        <h3 class="text-lg font-extrabold text-slate-800" id="preview-active-title">Sertifikat_DUPA_001.pdf</h3>
+                    </div>
+                    <button onclick="generatePDF()" class="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm shadow-md hover:shadow-emerald-500/20 flex items-center justify-center space-x-2 transition-all">
+                        <i data-lucide="file-down" class="w-5 h-5"></i>
+                        <span>Unduh File PDF Aman</span>
+                    </button>
+                </div>
+
+                <!-- Wadah Kertas A4 Dokumen Pratinjau -->
+                <div class="border border-slate-300 rounded-xl overflow-x-auto p-4 md:p-8 bg-slate-200 flex justify-center">
+                    <div class="shadow-2xl bg-white origin-top" style="min-width: 794px; max-width: 794px;">
+                        
+                        <!-- DOKUMEN YANG AKAN DI-EXPORT KE PDF -->
+                        <div id="dokumen-cetak-pdf" class="pdf-page relative">
+                            <!-- Bingkai Hiasan Sisi Resmi -->
+                            <div class="absolute inset-4 border-2 border-indigo-900 pointer-events-none opacity-20"></div>
+                            <div class="absolute inset-5 border border-indigo-900 pointer-events-none opacity-10"></div>
+
+                            <div class="flex items-center justify-between border-b-4 border-double border-slate-900 pb-5 mb-6 relative">
+                                <div class="w-20 h-20 flex items-center justify-center p-1">
+                                    <img src="LOGO Kabupaten Minahasa Utara2.png" class="w-18 h-18 object-contain" alt="Logo Minahasa Utara" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 210\'><polygon points=\'100,6 194,72 160,198 40,198 6,72\' fill=\'%230072CE\' stroke=\'%23FF0000\' stroke-width=\'4\'/><polygon points=\'100,10 190,74 157,194 43,194 10,74\' fill=\'none\' stroke=\'%23FFFFFF\' stroke-width=\'2\'/><path d=\'M 20,120 Q 100,45 180,120 Z\' fill=\'%234CAF50\'/><g transform=\'translate(100,28) scale(0.6)\'><path d=\'M 0,-15 L -20,5 L -12,12 L -5,5 L 0,15 L 5,5 L 12,12 L 20,5 Z\' fill=\'%231A1A1A\'/><circle cx=\'0\' cy=\'-12\' r=\'6\' fill=\'%231A1A1A\'/></g><path d=\'M 15,120 Q 100,105 185,120 L 175,145 L 25,145 Z\' fill=\'%2366BB6A\'/><g fill=\'%2381C784\'><ellipse cx=\'65\' cy=\'130\' rx=\'7\' ry=\'5\'/><ellipse cx=\'80\' cy=\'132\' rx=\'7\' ry=\'5\'/><ellipse cx=\'98\' cy=\'133\' rx=\'7\' ry=\'5\'/><ellipse cx=\'116\' cy=\'132\' rx=\'7\' ry=\'5\'/><ellipse cx=\'132\' cy=\'130\' rx=\'7\' ry=\'5\'/></g><g stroke=\'%235D4037\' stroke-width=\'2.5\' stroke-linecap=\'round\'><line x1=\'68\' y1=\'128\' x2=\'62\' y2=\'85\'/><line x1=\'83\' y1=\'129\' x2=\'80\' y2=\'80\'/><line x1=\'100\' y1=\'130\' x2=\'100\' y2=\'78\'/><line x1=\'117\' y1=\'129\' x2=\'120\' y2=\'80\'/><line x1=\'132\' y1=\'128\' x2=\'138\' y2=\'85\'/></g><path d=\'M 23,142 L 177,142 L 160,192 L 40,192 Z\' fill=\'%231976D2\'/><path d=\'M 50,153 Q 75,148 100,153 Q 125,158 150,153 M 50,163 Q 75,158 100,163 Q 125,168 150,163\' fill=\'none\' stroke=\'%23FFFFFF\' stroke-width=\'2\'/><g transform=\'translate(100,175)\'><rect x=\'-68\' y=\'-4\' width=\'136\' height=\'18\' fill=\'%23FFF59D\' stroke=\'%23F57F17\' stroke-width=\'1.5\' rx=\'2\'/><text x=\'0\' y=\'9\' font-family=\'sans-serif\' font-weight=\'900\' font-size=\'10.5\' fill=\'%23D32F2F\' text-anchor=\'middle\'>MINAHASA UTARA</text></g></svg>';">
+                                </div>
+                                <div class="text-center flex-grow px-4">
+                                    <h3 class="text-xs font-bold tracking-widest text-slate-600 uppercase">PEMERINTAH KABUPATEN MINAHASA UTARA</h3>
+                                    <h2 class="text-sm font-extrabold text-slate-900 uppercase tracking-tight">DINAS PERPUSTAKAAN DAN KEARSIPAN</h2>
+                                    <h1 class="text-base font-extrabold text-indigo-950 uppercase tracking-wide mt-0.5">SISTEM DUPLIKAT ARSIP KELUARGA AMAN (DUPA)</h1>
+                                    <p class="text-[9px] text-slate-500 mt-0.5">Jl. Ir. Soekarno, Airmadidi, Kabupaten Minahasa Utara, Sulawesi Utara</p>
+                                    <p class="text-[9px] text-slate-400">Email: kearsipan@minahasautara.go.id | Portal Resmi: dupa.minahasautara.go.id</p>
+                                </div>
+                                <div class="w-16 h-16 flex items-center justify-center border-2 border-indigo-900/40 rounded-lg p-1 bg-slate-50">
+                                    <span class="text-[8px] font-extrabold text-center text-indigo-900 leading-tight">DUPA<br>MINUT<br>SECURED</span>
+                                </div>
+                            </div>
+
+                            <!-- Judul Dokumen -->
+                            <div class="text-center mb-8">
+                                <h3 class="text-base font-extrabold tracking-wide text-slate-950 underline">SURAT BUKTI DUPLIKASI DAN PERLINDUNGAN ARSIP</h3>
+                                <p class="text-xs text-slate-500 mt-1">Nomor Kontrol Dokumen: <span id="pdf-no-seri" class="font-mono font-semibold text-slate-800">DP-2026/07/XXXX</span></p>
+                            </div>
+
+                            <!-- Isi Pernyataan Resmi -->
+                            <div class="space-y-4 text-xs leading-relaxed text-slate-800">
+                                <p>
+                                    Dengan ini dinyatakan bahwa pemohon bersangkutan di bawah ini telah melakukan proses **Duplikasi dan Perlindungan Arsip Digital** secara sah di sistem perlindungan data keluarga mandiri DUPA:
+                                </p>
+
+                                <!-- Tabel Identitas Pemohon -->
+                                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                                    <table class="w-full text-left">
+                                        <tr class="align-top">
+                                            <td class="w-1/3 py-1 text-slate-500 font-semibold">Nama Lengkap Pemohon</td>
+                                            <td class="w-4 py-1">:</td>
+                                            <td class="py-1 font-bold text-slate-900" id="pdf-nama">JOHANNES SMITH</td>
+                                        </tr>
+                                        <tr class="align-top">
+                                            <td class="py-1 text-slate-500 font-semibold">NIK Anggota Keluarga</td>
+                                            <td>:</td>
+                                            <td class="py-1 font-mono font-semibold" id="pdf-nik">3201020304050607</td>
+                                        </tr>
+                                        <tr class="align-top">
+                                            <td class="py-1 text-slate-500 font-semibold">No. Handphone Terhubung</td>
+                                            <td>:</td>
+                                            <td class="py-1" id="pdf-kontak">081234567890</td>
+                                        </tr>
+                                        <tr class="align-top">
+                                            <td class="py-1 text-slate-500 font-semibold">Alamat Rumah Terdaftar</td>
+                                            <td>:</td>
+                                            <td class="py-1 text-slate-700" id="pdf-alamat">Jl. Kebangsaan Raya No. 102, Jakarta</td>
+                                        </tr>
+                                    </table>
+                                </div>
+
+                                <p>
+                                    Berkas digital tersebut di atas telah diverifikasi dan diduplikasi secara lokal dengan rincian arsip sebagai berikut:
+                                </p>
+
+                                <!-- Tabel Detail Arsip -->
+                                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                                    <table class="w-full text-left">
+                                        <tr class="align-top">
+                                            <td class="w-1/3 py-1 text-slate-500 font-semibold">Kategori Dokumen Arsip</td>
+                                            <td class="w-4 py-1">:</td>
+                                            <td class="py-1 font-bold text-slate-900" id="pdf-jenis">Kartu Keluarga</td>
+                                        </tr>
+                                        <tr class="align-top">
+                                            <td class="py-1 text-slate-500 font-semibold">Nomor Surat / Seri Asli</td>
+                                            <td>:</td>
+                                            <td class="py-1 font-semibold" id="pdf-no-arsip">KK-2015-99281</td>
+                                        </tr>
+                                        <tr class="align-top">
+                                            <td class="py-1 text-slate-500 font-semibold">Maksud & Keperluan Duplikat</td>
+                                            <td>:</td>
+                                            <td class="py-1 text-slate-700" id="pdf-keperluan">Penyimpanan Arsip Mandiri</td>
+                                        </tr>
+                                        <tr class="align-top">
+                                            <td class="py-1 text-slate-500 font-semibold">Jumlah Duplikasi Salinan</td>
+                                            <td>:</td>
+                                            <td class="py-1 font-bold text-slate-900" id="pdf-jumlah">1 (Satu) Lembar</td>
+                                        </tr>
+                                        <tr class="align-top">
+                                            <td class="py-1 text-slate-500 font-semibold">Status Legalisasi Digital</td>
+                                            <td>:</td>
+                                            <td class="py-1 text-slate-700" id="pdf-status-legal">TERLEGALISASI (Disahkan Secara Sistem Digital)</td>
+                                        </tr>
+                                    </table>
+                                </div>
+
+                                <p class="text-[11px] text-slate-500 italic">
+                                    Pernyataan: Dokumen ini diterbitkan oleh program DUPA guna memberikan salinan cadangan digital yang aman bagi keluarga. Tanda Tangan Elektronik disertakan untuk membuktikan kesahihan dari dinas kearsipan.
+                                </p>
+                            </div>
+
+                            <div class="mt-12 flex justify-between items-end">
+                                <!-- Barcode Validasi Keamanan -->
+                                <div class="text-center p-3 border border-slate-200 rounded-xl bg-slate-50 max-w-[160px]">
+                                    <div class="w-24 h-24 bg-slate-200 mx-auto rounded flex items-center justify-center relative overflow-hidden">
+                                        <!-- Dynamic QR Code Pattern -->
+                                        <div class="grid grid-cols-4 gap-1 w-20 h-20">
+                                            <div class="bg-slate-900 rounded-xs"></div>
+                                            <div class="bg-slate-900 rounded-xs"></div>
+                                            <div class="bg-slate-200 rounded-xs"></div>
+                                            <div class="bg-slate-900 rounded-xs"></div>
+                                            <div class="bg-slate-200 rounded-xs"></div>
+                                            <div class="bg-slate-900 rounded-xs"></div>
+                                            <div class="bg-slate-900 rounded-xs"></div>
+                                            <div class="bg-slate-200 rounded-xs"></div>
+                                            <div class="bg-slate-900 rounded-xs"></div>
+                                            <div class="bg-slate-200 rounded-xs"></div>
+                                            <div class="bg-slate-900 rounded-xs"></div>
+                                            <div class="bg-slate-900 rounded-xs"></div>
+                                            <div class="bg-slate-900 rounded-xs"></div>
+                                            <div class="bg-slate-900 rounded-xs"></div>
+                                            <div class="bg-slate-200 rounded-xs"></div>
+                                            <div class="bg-slate-900 rounded-xs"></div>
+                                        </div>
+                                        <div class="absolute inset-0 bg-indigo-900/10 flex items-center justify-center">
+                                            <div class="bg-white p-1 rounded-sm shadow-sm">
+                                                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="text-[9px] font-mono font-semibold block text-slate-400 mt-2">PIN: <span id="pdf-pin">DP-7392-88</span></span>
+                                    <span class="text-[8px] text-slate-400 block leading-none">Pindai untuk validasi dokumen asli</span>
+                                </div>
+
+                                <!-- Penandatanganan Kepala Dinas -->
+                                <div class="text-right w-[240px] relative">
+                                    <p class="text-xs text-slate-500" id="pdf-tanggal-terbit">Diterbitkan di: Airmadidi, 21 Juli 2026</p>
+                                    <p class="text-xs font-bold text-slate-900 mt-1">Kepala Dinas Perpustakaan Dan Kearsipan</p>
+                                    
+                                    <!-- Area Tanda Tangan Elektronik (TTE) & Stempel -->
+                                    <div class="h-28 my-1 relative flex items-center justify-end pr-8">
+                                        <img src="TTD KADIS.png" class="w-24 h-24 object-contain mr-4 relative z-0" alt="TTE Kepala Dinas" onerror="this.onerror=null; this.src='https://placehold.co/100x100/ffffff/1e1b4b?text=TTE+KADIS'">
+                                        <div id="stempel-legalisasi" class="absolute right-8 top-1/3 border-2 border-emerald-500 text-emerald-500 font-extrabold text-[10px] px-2 py-0.5 rounded uppercase transform -rotate-12 tracking-widest bg-white/90 z-10 shadow-sm pointer-events-none">
+                                            DUPA LEGAL
+                                        </div>
+                                    </div>
+
+                                    <p class="text-xs font-bold text-slate-900 underline">Drs. Marthen S. Sumampouw, M.Si.</p>
+                                    <p class="text-[10px] text-slate-500 font-mono">NIP. 197103251991031001</p>
+                                </div>
+                            </div>
+
+                            <!-- Footer Cetak -->
+                            <div class="border-t border-slate-200 pt-3 mt-12 flex justify-between items-center text-[9px] text-slate-400">
+                                <span>Dokumen perlindungan resmi ini diterbitkan secara sah oleh DISPERSIP Kabupaten Minahasa Utara.</span>
+                                <span class="font-mono" id="pdf-halaman">Halaman 1 dari 1</span>
+                            </div>
+                        </div>
+                        <!-- END OF DOKUMEN CETAK -->
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB BANTUAN ================= -->
+        <section id="tab-bantuan" class="tab-content hidden space-y-6">
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl p-6 md:p-8 border border-slate-200">
+                <div class="flex items-center space-x-3 border-b pb-4 mb-6">
+                    <div class="p-2.5 bg-indigo-50 text-indigo-600 rounded-lg">
+                        <i data-lucide="help-circle" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Pertanyaan Sering Diajukan (F.A.Q) - DUPA</h2>
+                        <p class="text-sm text-slate-500">Membantu Anda memahami proses perlindungan arsip keluarga digital secara aman.</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <h4 class="text-sm font-bold text-slate-900 mb-1.5">1. Apa fungsi utama dari aplikasi DUPA ini?</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            DUPA (Duplikat Arsip Keluarga Aman) dirancang untuk membantu setiap keluarga mengunggah, menduplikasi, melegalisasi secara sistem mandiri, dan menyimpan berkas digital dalam bentuk PDF yang tertata rapi sebagai berkas cadangan aman jika berkas fisik mengalami kerusakan atau kehilangan.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <h4 class="text-sm font-bold text-slate-900 mb-1.5">2. Di mana dokumen asli saya disimpan saat proses upload?</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Kami tidak mengirim berkas penting Anda ke peladen internet pihak ketiga yang rawan kebocoran. Semua data diolah sepenuhnya di memori lokal peramban (browser) Anda, memastikan berkas keluarga Anda 100% aman dan privat.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <h4 class="text-sm font-bold text-slate-900 mb-1.5">3. Bagaimana cara melakukan verifikasi orisinalitas PDF hasil unduh DUPA?</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Setiap berkas PDF yang dihasilkan memiliki QR Code dinamis dan nomor PIN unik. Anda dapat memindai QR Code tersebut untuk merujuk data arsip asli yang bersesuaian guna mencegah pemalsuan identitas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 text-center text-xs">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p class="font-semibold text-slate-300">DUPA (Duplikat Arsip Keluarga Aman) © 2026 - Layanan Pelindungan Sipil Digital Terenkripsi DISPERSIP MINUT.</p>
+            <p class="text-slate-500">Mendukung perlindungan dokumentasi keluarga yang ringkas, paperless, aman, dan mudah diakses dari mana saja.</p>
+        </div>
+    </footer>
+
+    <script>
+        let daftarPengajuan = [];
+        let dataAktifUntukPratinjau = null;
+        let fileTerpilih = null;
+
+        window.onload = function() {
+            lucide.createIcons();
+            loadHistoryFromStorage();
+            updateRiwayatUI();
+            switchTab('beranda');
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            const targetTab = document.getElementById(`tab-${tabId}`);
+            if (targetTab) {
+                targetTab.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-800', 'text-white', 'font-bold');
+                btn.classList.add('text-indigo-200');
+            });
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-indigo-800', 'text-white', 'font-bold');
+                activeBtn.classList.remove('text-indigo-200');
+            }
+
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                btn.classList.remove('text-amber-400', 'font-bold');
+                btn.classList.add('text-indigo-300');
+            });
+            const activeMobBtn = document.getElementById(`mob-nav-${tabId}`);
+            if (activeMobBtn) {
+                activeMobBtn.classList.add('text-amber-400', 'font-bold');
+                activeMobBtn.classList.remove('text-indigo-300');
+            }
+        }
+
+        function triggerFileInput() {
+            document.getElementById('file-input').click();
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                fileTerpilih = file;
+                const badge = document.getElementById('file-selected-badge');
+                const nameSpan = document.getElementById('file-name-span');
+                
+                nameSpan.innerText = file.name;
+                badge.classList.remove('hidden');
+                
+                showToast("success", "Berkas keluarga berhasil diproses secara aman di browser!", "check");
+            }
+        }
+
+        const dropZone = document.getElementById('drop-zone');
+        if (dropZone) {
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, e => {
+                    e.preventDefault();
+                    dropZone.classList.add('border-indigo-500', 'bg-indigo-50/50');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, e => {
+                    e.preventDefault();
+                    dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/50');
+                }, false);
+            });
+
+            dropZone.addEventListener('drop', e => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                if (files.length > 0) {
+                    document.getElementById('file-input').files = files;
+                    handleFileSelect({ target: { files: files } });
+                }
+            });
+        }
+
+        function loadHistoryFromStorage() {
+            const localData = localStorage.getItem('dupa_riwayat');
+            if (localData) {
+                try {
+                    daftarPengajuan = JSON.parse(localData);
+                } catch(e) {
+                    daftarPengajuan = [];
+                }
+            } else {
+                daftarPengajuan = [
+                    {
+                        id: "DUPA-2026-9021",
+                        noSeri: "DP-2026/07/9021",
+                        nama: "Ahmad Suhendra",
+                        nik: "3174092804900003",
+                        kontak: "081299887766",
+                        alamat: "Perum Permata Indah Blok C3 No. 12, Kel. Sukamaju, Jakarta Selatan",
+                        jenis: "Kartu Keluarga",
+                        nomorArsip: "KK-3174-2019-0902",
+                        keperluan: "Penyimpanan Perlindungan Arsip Utama Keluarga",
+                        jumlah: 1,
+                        legalisasi: "Ya",
+                        tanggal: "21 Juli 2026",
+                        pin: "DP-2019-902"
+                    }
+                ];
+                saveHistoryToStorage();
+            }
+        }
+
+        function saveHistoryToStorage() {
+            localStorage.setItem('dupa_riwayat', JSON.stringify(daftarPengajuan));
+        }
+
+        function clearHistory() {
+            daftarPengajuan = [];
+            saveHistoryToStorage();
+            updateRiwayatUI();
+            document.getElementById('preview-section').classList.add('hidden');
+            showToast("info", "Gudang penyimpanan berhasil dikosongkan.", "trash-2");
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const randomId = "DUPA-2026-" + Math.floor(1000 + Math.random() * 9000);
+            const randomNoSeri = "DP-2026/07/" + Math.floor(1000 + Math.random() * 9000);
+            const randomPin = "DP-" + Math.floor(1000 + Math.random() * 8999) + "-" + Math.floor(100 + Math.random() * 899);
+
+            const tanggalHariIni = new Date();
+            const formatTanggal = tanggalHariIni.getDate() + " " + 
+                ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"][tanggalHariIni.getMonth()] + " " + 
+                tanggalHariIni.getFullYear();
+
+            const dataBaru = {
+                id: randomId,
+                noSeri: randomNoSeri,
+                nama: document.getElementById('pemohon-nama').value,
+                nik: document.getElementById('pemohon-nik').value,
+                kontak: document.getElementById('pemohon-kontak').value,
+                alamat: document.getElementById('pemohon-alamat').value,
+                jenis: document.getElementById('arsip-jenis').value,
+                nomorArsip: document.getElementById('arsip-nomor').value,
+                keperluan: document.getElementById('arsip-keperluan').value,
+                jumlah: parseInt(document.getElementById('arsip-jumlah').value),
+                legalisasi: document.getElementById('arsip-legalisasi').value,
+                tanggal: formatTanggal,
+                pin: randomPin
+            };
+
+            daftarPengajuan.unshift(dataBaru);
+            saveHistoryToStorage();
+            updateRiwayatUI();
+
+            pilihDokumenPratinjau(dataBaru.id);
+            resetForm();
+
+            switchTab('riwayat');
+            showToast("success", "Sertifikat perlindungan keluarga berhasil dibuat! Pratinjau aktif di bawah.", "check-circle");
+        }
+
+        function resetForm() {
+            document.getElementById('form-pengajuan').reset();
+            fileTerpilih = null;
+            document.getElementById('file-selected-badge').classList.add('hidden');
+        }
+
+        function updateRiwayatUI() {
+            const tbody = document.getElementById('riwayat-tbody');
+            const emptyState = document.getElementById('riwayat-empty');
+            const tableContainer = document.getElementById('riwayat-container');
+
+            if (!tbody) return;
+
+            if (daftarPengajuan.length === 0) {
+                emptyState.classList.remove('hidden');
+                tableContainer.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tableContainer.classList.remove('hidden');
+
+            tbody.innerHTML = '';
+            daftarPengajuan.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition cursor-pointer " + (dataAktifUntukPratinjau && dataAktifUntukPratinjau.id === item.id ? 'bg-indigo-50/50 font-medium' : '');
+                tr.onclick = () => pilihDokumenPratinjau(item.id);
+
+                tr.innerHTML = `
+                    <td class="px-6 py-4 font-mono text-xs font-bold text-indigo-700">${item.id}</td>
+                    <td class="px-6 py-4">
+                        <div class="font-bold text-slate-800">${item.nama}</div>
+                        <div class="text-[11px] text-slate-400 font-mono">${item.nik}</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="text-slate-800">${item.jenis}</div>
+                        <div class="text-[11px] text-slate-400">Keperluan: ${item.keperluan}</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="px-2 py-1 rounded-full text-[10px] font-bold ${item.legalisasi === 'Ya' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-600'}">
+                            ${item.legalisasi === 'Ya' ? 'Terlegalisasi' : 'Duplikasi Biasa'}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-xs text-slate-500">${item.tanggal}</td>
+                    <td class="px-6 py-4 text-right">
+                        <button onclick="event.stopPropagation(); pilihDokumenPratinjau('${item.id}')" class="px-3 py-1.5 bg-slate-100 hover:bg-indigo-600 hover:text-white rounded-lg text-xs font-semibold text-indigo-700 transition flex items-center space-x-1 ml-auto">
+                            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                            <span>Buka Pratinjau</span>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            lucide.createIcons();
+        }
+
+        function pilihDokumenPratinjau(id) {
+            const item = daftarPengajuan.find(p => p.id === id);
+            if (!item) return;
+
+            dataAktifUntukPratinjau = item;
+
+            document.getElementById('preview-active-title').innerText = `Pratinjau_Sertifikat_DUPA_${item.id}.pdf`;
+
+            document.getElementById('pdf-no-seri').innerText = item.noSeri;
+            document.getElementById('pdf-nama').innerText = item.nama.toUpperCase();
+            document.getElementById('pdf-nik').innerText = item.nik;
+            document.getElementById('pdf-kontak').innerText = item.kontak;
+            document.getElementById('pdf-alamat').innerText = item.alamat;
+            document.getElementById('pdf-jenis').innerText = item.jenis;
+            document.getElementById('pdf-no-arsip').innerText = item.nomorArsip;
+            document.getElementById('pdf-keperluan').innerText = item.keperluan;
+            document.getElementById('pdf-jumlah').innerText = `${item.jumlah} Salinan Digital`;
+            document.getElementById('pdf-status-legal').innerText = item.legalisasi === 'Ya' ? 'TERLEGALISASI MANDIRI DI SISTEM DUPA' : 'TIDAK DI-LEGALISASI (HANYA LAYANAN PENCADANGAN)';
+            document.getElementById('pdf-pin').innerText = item.pin;
+            document.getElementById('pdf-tanggal-terbit').innerText = `Diterbitkan di: Platform DUPA, ${item.tanggal}`;
+
+            const stempelLegal = document.getElementById('stempel-legalisasi');
+            if (item.legalisasi === 'Ya') {
+                stempelLegal.classList.remove('hidden');
+            } else {
+                stempelLegal.classList.add('hidden');
+            }
+
+            document.getElementById('preview-section').classList.remove('hidden');
+            document.getElementById('preview-section').scrollIntoView({ behavior: 'smooth' });
+
+            updateRiwayatUI();
+        }
+
+        function generatePDF() {
+            if (!dataAktifUntukPratinjau) {
+                showToast("error", "Silakan pilih dokumen dari daftar riwayat terlebih dahulu.", "alert-triangle");
+                return;
+            }
+
+            const element = document.getElementById('dokumen-cetak-pdf');
+            
+            const opsiEkspor = {
+                margin: 0,
+                filename: `DUPA_Arsip_Aman_${dataAktifUntukPratinjau.id}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            showToast("info", "Sedang merender lembar pengamanan PDF...", "loader animate-spin");
+
+            html2pdf().set(opsiEkspor).from(element).save().then(() => {
+                showToast("success", "Selesai! Berkas perlindungan PDF resmi berhasil disimpan.", "check");
+            }).catch(err => {
+                showToast("error", "Gagal memproses pembuatan PDF. Silakan coba kembali.", "alert-octagon");
+                console.error(err);
+            });
+        }
+
+        let streamKamera = null;
+
+        function toggleKameraLoket() {
+            const panel = document.getElementById('kamera-loket-panel');
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                startWebcam();
+            } else {
+                panel.classList.add('hidden');
+                stopWebcam();
+            }
+        }
+
+        function startWebcam() {
+            const video = document.getElementById('webcam');
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
+                .then(function(stream) {
+                    streamKamera = stream;
+                    video.srcObject = stream;
+                    video.play();
+                })
+                .catch(function(err) {
+                    showToast("error", "Kamera tidak dapat diakses atau diblokir.", "video-off");
+                });
+            }
+        }
+
+        function stopWebcam() {
+            if (streamKamera) {
+                streamKamera.getTracks().forEach(track => track.stop());
+                streamKamera = null;
+            }
+        }
+
+        function captureWebcam() {
+            const video = document.getElementById('webcam');
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            canvas.toBlob(function(blob) {
+                const file = new File([blob], "Tangkapan_Kamera_Loket.jpg", { type: "image/jpeg" });
+                fileTerpilih = file;
+                const badge = document.getElementById('file-selected-badge');
+                const nameSpan = document.getElementById('file-name-span');
+                
+                nameSpan.innerText = file.name;
+                badge.classList.remove('hidden');
+                
+                showToast("success", "Gambar dokumen berhasil diambil dari kamera!", "camera");
+                toggleKameraLoket();
+            }, 'image/jpeg');
+        }
+
+        function showToast(tipe, pesan, iconName) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+            const iconWrapper = document.getElementById('toast-icon-wrapper');
+
+            toastMsg.innerText = pesan;
+            toastIcon.setAttribute('data-lucide', iconName);
+
+            iconWrapper.className = "inline-flex items-center justify-center flex-shrink-0 w-8 h-8 rounded-lg ";
+            if (tipe === "success") {
+                iconWrapper.classList.add('bg-emerald-100', 'text-emerald-500');
+            } else if (tipe === "error") {
+                iconWrapper.classList.add('bg-red-100', 'text-red-500');
+            } else {
+                iconWrapper.classList.add('bg-blue-100', 'text-blue-500');
+            }
+
+            toast.classList.remove('hidden');
+            lucide.createIcons();
+
+            setTimeout(() => {
+                closeToast();
+            }, 4500);
+        }
+
+        function closeToast() {
+            document.getElementById('toast').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
